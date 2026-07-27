@@ -28,13 +28,10 @@
       overflow: hidden;
     }
 
-    /* custom animation — right half */
+    /* animation — full screen background */
     .hero-video {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 55%;
-      height: 100%;
+      inset: 0;
       z-index: 1;
       pointer-events: none;
     }
@@ -46,12 +43,12 @@
       opacity: 0.9;
     }
 
-    /* left-side fade so text stays readable */
+    /* darken left side so text stays readable over the video */
     .hero-video::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(to right, #000 0%, transparent 45%);
+      background: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0) 70%);
       z-index: 2;
     }
 
