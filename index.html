@@ -55,44 +55,54 @@
       z-index: 2;
     }
 
-    /* mask + BA/HA — synced to 10s video loop */
+    /* KALOS cover — fades in just before KALOS appears */
     @keyframes kalos-cover {
       0%   { opacity: 0; }
-      68%  { opacity: 0; }
-      74%  { opacity: 1; }
+      64%  { opacity: 0; }
+      70%  { opacity: 1; }
       100% { opacity: 1; }
     }
 
-    @keyframes brand-reveal {
-      0%   { opacity: 0; transform: scale(0.94); }
-      70%  { opacity: 0; transform: scale(0.94); }
-      80%  { opacity: 1; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1); }
+    /* BA / HA rising from the sun */
+    @keyframes sun-emerge {
+      0%   { opacity: 0;   transform: translate(-50%, 28px) scale(0.88);
+             text-shadow: 0 0 80px rgba(255,140,30,0);    filter: blur(5px); }
+      44%  { opacity: 0;   transform: translate(-50%, 28px) scale(0.88);
+             text-shadow: 0 0 80px rgba(255,140,30,0);    filter: blur(5px); }
+      58%  { opacity: 0.7; transform: translate(-50%, 10px) scale(0.96);
+             text-shadow: 0 0 60px rgba(255,160,50,1), 0 0 120px rgba(255,110,10,0.5); filter: blur(1px); }
+      70%  { opacity: 1;   transform: translate(-50%, 0) scale(1);
+             text-shadow: 0 0 40px rgba(255,185,80,0.9), 0 0 90px rgba(255,130,20,0.4); filter: blur(0); }
+      86%  { opacity: 1;   transform: translate(-50%, -10px) scale(1);
+             text-shadow: 0 0 28px rgba(255,210,110,0.6), 0 0 60px rgba(255,160,50,0.25); filter: blur(0); }
+      96%  { opacity: 0.8; transform: translate(-50%, -14px) scale(1);
+             text-shadow: 0 0 16px rgba(255,225,140,0.3); filter: blur(0); }
+      100% { opacity: 0;   transform: translate(-50%, -18px) scale(1.02);
+             text-shadow: none; filter: blur(2px); }
     }
 
-    /* dark vignette that swallows KALOS */
+    /* dark radial that hides KALOS */
     .kalos-mask {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 70% 50% at 50% 55%, rgba(0,0,0,0.92) 0%, transparent 100%);
+      background: radial-gradient(ellipse 65% 45% at 50% 58%, rgba(0,0,0,0.94) 0%, transparent 100%);
       z-index: 3;
       animation: kalos-cover 10s ease-in-out infinite;
       pointer-events: none;
     }
 
-    /* BA / HA on top of mask */
+    /* BA / HA wyłaniające się ze słońca */
     .brand-overlay {
       position: absolute;
-      top: 50%;
+      top: 52%;
       left: 50%;
-      transform: translate(-50%, -50%) scale(0.94);
       z-index: 5;
       font-weight: 700;
-      font-size: clamp(28px, 4vw, 56px);
+      font-size: clamp(26px, 3.5vw, 52px);
       letter-spacing: -0.02em;
       color: #fff;
       white-space: nowrap;
-      animation: brand-reveal 10s ease-in-out infinite;
+      animation: sun-emerge 10s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -172,7 +182,7 @@
 
   <div class="hero-video">
     <video autoplay muted loop playsinline>
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3EnXVjCiZbp7eRH4mJNQAWLBHg3/hf_20260727_195600_9561dc56-2307-41c7-99f4-3c1e6fe1de22.mp4" type="video/mp4">
+      <source src="Cinematic_K_video_hyper_real.mp4" type="video/mp4">
     </video>
     <div class="kalos-mask"></div>
     <div class="brand-overlay">BA / HA</div>
