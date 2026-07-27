@@ -55,6 +55,28 @@
       z-index: 2;
     }
 
+    /* BA / HA brand reveal — synced to 10s video loop */
+    @keyframes brand-reveal {
+      0%   { opacity: 0; transform: translateY(8px); }
+      65%  { opacity: 0; transform: translateY(8px); }
+      75%  { opacity: 1; transform: translateY(0); }
+      90%  { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-4px); }
+    }
+
+    .brand-overlay {
+      position: absolute;
+      bottom: 15%;
+      right: 10%;
+      z-index: 5;
+      font-weight: 700;
+      font-size: clamp(22px, 3vw, 42px);
+      letter-spacing: -0.02em;
+      color: #fff;
+      animation: brand-reveal 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+
     /* nav */
     nav {
       position: relative;
@@ -131,8 +153,9 @@
 
   <div class="hero-video">
     <video autoplay muted loop playsinline>
-      <source src="Cinematic_K_video_hyper_real.mp4" type="video/mp4">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3EnXVjCiZbp7eRH4mJNQAWLBHg3/hf_20260727_195600_9561dc56-2307-41c7-99f4-3c1e6fe1de22.mp4" type="video/mp4">
     </video>
+    <div class="brand-overlay">BA / HA</div>
   </div>
 
   <nav>
