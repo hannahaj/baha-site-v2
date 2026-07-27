@@ -55,24 +55,43 @@
       z-index: 2;
     }
 
-    /* BA / HA brand reveal — synced to 10s video loop */
-    @keyframes brand-reveal {
-      0%   { opacity: 0; transform: translateY(8px); }
-      65%  { opacity: 0; transform: translateY(8px); }
-      75%  { opacity: 1; transform: translateY(0); }
-      90%  { opacity: 1; transform: translateY(0); }
-      100% { opacity: 0; transform: translateY(-4px); }
+    /* mask + BA/HA — synced to 10s video loop */
+    @keyframes kalos-cover {
+      0%   { opacity: 0; }
+      68%  { opacity: 0; }
+      74%  { opacity: 1; }
+      100% { opacity: 1; }
     }
 
+    @keyframes brand-reveal {
+      0%   { opacity: 0; transform: scale(0.94); }
+      70%  { opacity: 0; transform: scale(0.94); }
+      80%  { opacity: 1; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* dark vignette that swallows KALOS */
+    .kalos-mask {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% 55%, rgba(0,0,0,0.92) 0%, transparent 100%);
+      z-index: 3;
+      animation: kalos-cover 10s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* BA / HA on top of mask */
     .brand-overlay {
       position: absolute;
-      bottom: 15%;
-      right: 10%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.94);
       z-index: 5;
       font-weight: 700;
-      font-size: clamp(22px, 3vw, 42px);
+      font-size: clamp(28px, 4vw, 56px);
       letter-spacing: -0.02em;
       color: #fff;
+      white-space: nowrap;
       animation: brand-reveal 10s ease-in-out infinite;
       pointer-events: none;
     }
@@ -155,6 +174,7 @@
     <video autoplay muted loop playsinline>
       <source src="https://d8j0ntlcm91z4.cloudfront.net/user_3EnXVjCiZbp7eRH4mJNQAWLBHg3/hf_20260727_195600_9561dc56-2307-41c7-99f4-3c1e6fe1de22.mp4" type="video/mp4">
     </video>
+    <div class="kalos-mask"></div>
     <div class="brand-overlay">BA / HA</div>
   </div>
 
