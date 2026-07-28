@@ -52,6 +52,33 @@
       z-index: 2;
     }
 
+    /* mały samolot lecący przez hero */
+    @keyframes plane-fly {
+      0%   { transform: translate(-120px, 60px) scaleX(1); opacity: 0; }
+      5%   { opacity: 1; }
+      50%  { transform: translate(50vw, -20px) scaleX(1); opacity: 1; }
+      95%  { opacity: 1; }
+      100% { transform: translate(110vw, -80px) scaleX(1); opacity: 0; }
+    }
+
+    .plane {
+      position: absolute;
+      top: 38%;
+      left: 0;
+      z-index: 8;
+      pointer-events: none;
+      animation: plane-fly 18s ease-in-out infinite;
+      animation-delay: 3s;
+      filter: drop-shadow(0 0 6px rgba(255,200,100,0.5));
+    }
+
+    .plane svg {
+      width: 38px;
+      height: 38px;
+      fill: #fff;
+      opacity: 0.85;
+    }
+
     /* BA / HA wyłaniające się ze słońca — pętla 8.3s (KALOS wycięty) */
     @keyframes sun-emerge {
       0%   { opacity: 0;   transform: translate(-50%, 28px) scale(0.88);
@@ -160,6 +187,12 @@
       <source src="animation.mp4" type="video/mp4">
     </video>
     <div class="brand-overlay">BA / HA</div>
+  </div>
+
+  <div class="plane">
+    <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <path d="M60 24.5L40 28l-8-14H26l4 14H18l-4-6H8l3 9.5L8 41h6l4-6h12l-4 14h6l8-14 20 3.5c2 .4 4-1 4-3v-7c0-2-2-3.4-4-3z"/>
+    </svg>
   </div>
 
   <nav>
